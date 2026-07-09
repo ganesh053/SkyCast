@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SkyCast – Intelligent Weather Forecasting</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <h1>🌤️ SkyCast</h1>
+      <p class="tagline">Intelligent Weather Forecasting System</p>
+    </header>
+
+    <section class="search-section">
+      <div class="search-box">
+        <input type="text" id="cityInput" placeholder="Search a city... e.g. Vijayawada" autocomplete="off" />
+        <button id="searchBtn">Search</button>
+        <button id="locateBtn" title="Use my current location">📍</button>
+      </div>
+      <ul id="suggestions" class="suggestions hidden"></ul>
+    </section>
+
+    <div id="loading" class="loading hidden">Loading weather data...</div>
+    <div id="errorBox" class="error hidden"></div>
+
+    <main id="content" class="content hidden">
+      <section class="current-card">
+        <div class="current-left">
+          <h2 id="locationName">--</h2>
+          <p id="currentDate">--</p>
+          <div class="current-temp">
+            <span id="currentIcon">☀️</span>
+            <span id="currentTemp">--°</span>
+          </div>
+          <p id="currentDesc">--</p>
+        </div>
+        <div class="current-right">
+          <div class="stat"><span>Feels like</span><strong id="feelsLike">--°</strong></div>
+          <div class="stat"><span>Humidity</span><strong id="humidity">--%</strong></div>
+          <div class="stat"><span>Wind</span><strong id="wind">-- km/h</strong></div>
+          <div class="stat"><span>Precipitation</span><strong id="precip">-- mm</strong></div>
+        </div>
+      </section>
+
+      <section class="aqi-card">
+        <h3>Air Quality Index (US AQI)</h3>
+        <div class="aqi-content">
+          <div class="aqi-badge" id="aqiBadge">--</div>
+          <div class="aqi-details">
+            <div><span>PM2.5</span><strong id="pm25">--</strong></div>
+            <div><span>PM10</span><strong id="pm10">--</strong></div>
+            <div><span>Ozone</span><strong id="ozone">--</strong></div>
+            <div><span>CO</span><strong id="co">--</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="alerts-card" id="alertsCard">
+        <h3>⚠️ Severe Weather Alerts</h3>
+        <div id="alertsList" class="alerts-list">
+          <p class="no-alerts">No severe weather alerts for the next 7 days.</p>
+        </div>
+      </section>
+
+      <section class="hourly-card">
+        <h3>Next 24 Hours</h3>
+        <div id="hourlyList" class="hourly-list"></div>
+      </section>
+
+      <section class="daily-card">
+        <h3>7-Day Forecast</h3>
+        <div id="dailyList" class="daily-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
